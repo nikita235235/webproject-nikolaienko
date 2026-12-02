@@ -1,10 +1,9 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { SearchField } from '../components/SearchField.jsx';
 import { SortSelect } from '../components/SortSelect.jsx';
 import { CategoryFilter } from '../components/CategoryFilter.jsx';
 import { SneakerList } from '../components/SneakerList.jsx';
-import { Modal } from '../components/Modal.jsx';
-import { formatPrice } from '../utils/format.js';
+import { FeedbackForm } from '../components/FeedbackForm.jsx';
 
 // Статус переліку: для перевірки станів його можна задати в адресі, наприклад ?status=loading
 function readStatus() {
@@ -17,22 +16,10 @@ export function CatalogPage({ store, brands }) {
     const [brandId, setBrandId] = useState(null);
     const [sort, setSort] = useState('title');
     const [status] = useState(readStatus);
-    const [opened, setOpened] = useState(null);
-    const lastTrigger = useRef(null);
 
     // Похідні дані: обчислюються під час рендерингу й не зберігаються в стані
     const found = store.search(query).filter(item => !brandId || item.brandId === brandId);
     const visible = store.sortItems(found, sort);
-
-    function handleOpen(id) {
-        lastTrigger.current = document.activeElement;
-        setOpened(store.byId(id) ?? null);
-    }
-
-    function handleClose() {
-        setOpened(null);
-        lastTrigger.current?.focus();
-    }
 
     return (
         <>
@@ -42,17 +29,8 @@ export function CatalogPage({ store, brands }) {
                 <SortSelect value={sort} onChange={setSort} />
                 <CategoryFilter categories={brands} value={brandId} onChange={setBrandId} />
             </section>
-            <SneakerList
-                status={status}
-                items={visible}
-                getBrandName={id => store.brandName(id)}
-                onOpen={handleOpen}
-            />
-            {opened && (
-                <Modal title={opened.name} onClose={handleClose}>
-                    Бренд: {store.brandName(opened.brandId)}. Ціна: {formatPrice(opened.price)}.
-                </Modal>
-            )}
+            <SneakerList status={status} items={visible} getBrandName={id => store.brandName(id)} />
+            <FeedbackForm />
         </>
     );
 }
