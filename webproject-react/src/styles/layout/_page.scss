@@ -1,0 +1,12 @@
+@use '../abstracts/variables' as *;
+
+// Вузька сторінка: вхід, запис кросівок, заглушки та 404
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: $space * 2;
+    width: 100%;
+    text-align: left;
+
+    &--narrow { max-width: 480px; }
+}

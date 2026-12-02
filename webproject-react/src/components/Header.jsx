@@ -1,10 +1,13 @@
+import { Link } from 'react-router-dom';
 import { Nav } from './Nav.jsx';
 
-export function Header({ links }) {
+export function Header({ links, children }) {
     return (
         <header className="header">
-            <div className="header__logo">SneakerDrop</div>
-            <Nav links={links} />
+            <Link className="header__logo" to="/">
+                SneakerDrop
+            </Link>
+            <Nav links={links}>{children}</Nav>
         </header>
     );
 }

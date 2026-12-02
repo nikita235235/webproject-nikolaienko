@@ -1,16 +1,19 @@
-export function Nav({ links }) {
+import { NavLink } from 'react-router-dom';
+
+export function Nav({ links, children }) {
     return (
         <nav className="nav" aria-label="Основна навігація">
             {links.map(link => (
-                <a
-                    key={link.label}
-                    className={`nav__link${link.active ? ' nav__link--active' : ''}`}
-                    href={link.href}
-                    aria-current={link.active ? 'page' : undefined}
+                <NavLink
+                    key={link.to}
+                    to={link.to}
+                    end={link.end}
+                    className={({ isActive }) => `nav__link${isActive ? ' nav__link--active' : ''}`}
                 >
                     {link.label}
-                </a>
+                </NavLink>
             ))}
+            {children}
         </nav>
     );
 }

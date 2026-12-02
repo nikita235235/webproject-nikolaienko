@@ -13,6 +13,7 @@
     color: var(--color-text);
     font: inherit;
     cursor: pointer;
+    text-decoration: none;
     transition: background $transition, border-color $transition, color $transition;
 
     &--primary {
