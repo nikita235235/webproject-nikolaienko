@@ -1,24 +1,18 @@
-import { Button } from './Button.jsx';
+import { Link } from 'react-router-dom';
+import { SneakerImage } from './SneakerImage.jsx';
 import { formatPrice } from '../utils/format.js';
 
-export function Card({ id, name, price, imageUrl, brandName, featured = false, onOpen }) {
-    // У масиві-заглушці фото ще немає (шляхи img/…), тому для них показуємо заглушку
-    const hasImage = typeof imageUrl === 'string' && imageUrl.startsWith('http');
-
+export function Card({ id, name, price, imageUrl, brandName, featured = false }) {
     return (
         <article className={`card${featured ? ' card--featured' : ''}`}>
-            {hasImage ? (
-                <img className="card__image" src={imageUrl} alt={name} loading="lazy" />
-            ) : (
-                <div className="card__image" role="img" aria-label={name} />
-            )}
+            <SneakerImage imageUrl={imageUrl} name={name} />
             <h3 className="card__title">{name}</h3>
             <p className="card__text">{brandName}</p>
             <div className="card__footer">
                 <span>{formatPrice(price)}</span>
-                <Button variant="secondary" onClick={() => onOpen(id)}>
+                <Link className="button button--secondary" to={`/sneakers/${id}`}>
                     Детальніше
-                </Button>
+                </Link>
             </div>
         </article>
     );

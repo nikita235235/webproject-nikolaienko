@@ -3,7 +3,7 @@ import { Alert } from './Alert.jsx';
 import { CatalogSkeleton } from './CatalogSkeleton.jsx';
 import { getErrorMessage } from '../utils/errors.js';
 
-export function SneakerList({ status, items, getBrandName, onOpen }) {
+export function SneakerList({ status, items, getBrandName }) {
     if (status === 'loading') {
         return <CatalogSkeleton />;
     }
@@ -32,7 +32,6 @@ export function SneakerList({ status, items, getBrandName, onOpen }) {
                     price={item.price}
                     imageUrl={item.imageUrl}
                     brandName={getBrandName(item.brandId)}
-                    onOpen={onOpen}
                 />
             ))}
         </div>
