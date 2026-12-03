@@ -28,3 +28,12 @@ function validateFeedback(array $data): array
     }
     return $errors;
 }
+
+function validateRegistration(array $data): array {
+    $errors = [];
+    if (mb_strlen($data['name'], 'UTF-8') < 2) $errors['name'] = 'Ім’я має містити мінімум 2 символи';
+    if (filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) $errors['email'] = 'Некоректна адреса пошти';
+    if (mb_strlen($data['password'], 'UTF-8') < 8 || strlen($data['password']) > 72 || str_contains($data['password'], "\0")) $errors['password'] = 'Пароль: мінімум 8 символів, максимум 72 байти';
+    if ($data['password'] !== $data['confirm']) $errors['confirm'] = 'Паролі не збігаються';
+    return $errors;
+}
