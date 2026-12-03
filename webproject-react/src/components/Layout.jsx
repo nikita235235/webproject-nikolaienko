@@ -1,9 +1,11 @@
+import { useAuth } from '../context/AuthContext.jsx';
 import { Outlet } from 'react-router-dom';
 import { Header } from './Header.jsx';
 import { Footer } from './Footer.jsx';
 import { Button } from './Button.jsx';
 
-export function Layout({ user, onLogout }) {
+export function Layout() {
+    const { user, logout: onLogout } = useAuth();
     const links = [
         { label: 'Каталог', to: '/', end: true },
         { label: 'Вибране', to: '/favorites' },

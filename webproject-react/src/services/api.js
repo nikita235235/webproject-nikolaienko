@@ -20,7 +20,7 @@ async function request(path, { signal, force = false } = {}) {
     const response = await fetch(`${BASE_URL}${path}`, { signal });
     if (!response.ok) throw new HttpError(response.status, response.statusText);
     const data = await response.json();
-    writeCache(path, data);
+    if (!force) writeCache(path, data);
     return data;
 }
 
@@ -29,7 +29,7 @@ function toResult(products) {
 }
 
 export async function getCatalog(options) {
-    const data = await request(`/products/category/${CATEGORY}`, options);
+    const data = await request(`/products/category/${CATEGORY}`, { ...options, force: true });
     return toResult(data.products ?? []);
 }
 
@@ -37,4 +37,23 @@ export async function searchSneakers(query, options) {
     const data = await request(`/products/search?q=${encodeURIComponent(query)}`, options);
     const products = (data.products ?? []).filter(raw => raw.category === CATEGORY);
     return toResult(products);
+}
+
+// Завантаження одного товару за параметром маршруту.
+export async function getSneaker(options, id) {
+    const raw = await request(`/products/${encodeURIComponent(id)}`, { ...options, force: true });
+    if (raw.category !== CATEGORY) throw new HttpError(404, 'Not Found');
+    const sneaker = toSneaker(raw);
+    return { sneaker, brandName: raw.brand ?? 'Без бренду' };
+}
+
+// Тимчасовий навчальний API; на ПР17 замінимо адресу на PHP API.
+export async function sendFeedback(form, { simulateError = false } = {}) {
+    const response = await fetch(`/api/feedback${simulateError ? '?fail=1' : ''}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+    });
+    if (!response.ok) throw new HttpError(response.status, response.statusText);
+    return response.json();
 }

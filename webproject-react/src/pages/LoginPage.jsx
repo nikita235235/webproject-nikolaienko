@@ -1,7 +1,9 @@
+import { useAuth } from '../context/AuthContext.jsx';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button.jsx';
 
-export function LoginPage({ onLogin }) {
+export function LoginPage() {
+    const { login: onLogin } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
     // Повертаємо користувача на сторінку, з якої його перенаправили

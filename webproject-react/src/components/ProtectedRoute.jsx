@@ -1,7 +1,9 @@
+import { useAuth } from '../context/AuthContext.jsx';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 // Це лише зручність інтерфейсу, а не захист даних: перевірку на клієнті можна обійти
-export function ProtectedRoute({ user, role }) {
+export function ProtectedRoute({ role }) {
+    const { user } = useAuth();
     const location = useLocation();
 
     if (!user) {
