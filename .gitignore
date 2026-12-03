@@ -6,3 +6,4 @@ dist/
 css/main.css.map
 server/uploads/
 server/config.local.php
+server/data/
