@@ -10,7 +10,8 @@ $config = require __DIR__ . '/../config.php';
 <main class="main-content">
     <h1><?= htmlspecialchars($config['app_name'], ENT_QUOTES, 'UTF-8') ?></h1>
     <p>Серверна частина проєкту працює. PHP <?= htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8') ?></p>
-    <p>Практична робота №13 — оброблення форм на сервері.</p>
+    <p>Практична робота №16 — каталог товарів через PDO.</p>
+    <a class="button button--primary" href="catalog.php">Каталог PDO</a>
     <a class="button button--secondary" href="register.php">Реєстрація</a><a class="button button--secondary" href="login.php">Вхід</a><a class="button button--secondary" href="account.php">Кабінет</a><a class="button button--secondary" href="admin.php">Адміністрування</a><a class="button button--primary" href="feedback.php">Зворотний зв'язок</a>
 </main>
 </body>
