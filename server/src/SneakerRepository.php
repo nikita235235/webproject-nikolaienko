@@ -13,6 +13,29 @@ final class SneakerRepository {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+    // Спільна фільтрація для API; сортування — тільки з білого списку.
+    public function findPage(?int $brand, string $query, string $sort, int $limit, int $offset): array {
+        $conditions = [];
+        $params = [];
+        if ($brand !== null) { $conditions[] = 's.brand_id = :brand'; $params[':brand'] = $brand; }
+        if ($query !== '') { $conditions[] = 's.name LIKE :query'; $params[':query'] = '%'.$query.'%'; }
+        $where = $conditions ? ' WHERE '.implode(' AND ', $conditions) : '';
+        $order = [
+            'title' => 's.name ASC, s.id ASC',
+            'price-asc' => 's.price ASC, s.id ASC',
+            'price-desc' => 's.price DESC, s.id ASC',
+            'newest' => 's.created_at DESC, s.id DESC',
+        ][$sort] ?? 's.name ASC, s.id ASC';
+        $count = $this->pdo->prepare('SELECT COUNT(*) FROM sneakers s'.$where);
+        $count->execute($params);
+        $total = (int)$count->fetchColumn();
+        $stmt = $this->pdo->prepare(self::SELECT.$where.' ORDER BY '.$order.' LIMIT :limit OFFSET :offset');
+        foreach ($params as $key => $value) $stmt->bindValue($key, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
+        return ['data' => $stmt->fetchAll(), 'total' => $total];
+    }
     public function findById(int $id): ?array {
         $stmt=$this->pdo->prepare(self::SELECT.' WHERE s.id = :id');
         $stmt->execute(['id'=>$id]);
