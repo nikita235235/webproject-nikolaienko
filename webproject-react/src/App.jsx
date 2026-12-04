@@ -4,6 +4,7 @@ import { Layout } from './components/Layout.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { CatalogPage } from './pages/CatalogPage.jsx';
 import { SneakerPage } from './pages/SneakerPage.jsx';
+import { RegisterPage } from './pages/RegisterPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { FavoritesPage } from './pages/FavoritesPage.jsx';
 import { AddSneakerPage } from './pages/AddSneakerPage.jsx';
@@ -17,6 +18,7 @@ export default function App() {
                     <Route index element={<CatalogPage />} />
                     <Route path="sneakers/:id" element={<SneakerPage />} />
                     <Route path="login" element={<LoginPage />} />
+                    <Route path="register" element={<RegisterPage />} />
 
                     <Route element={<ProtectedRoute />}>
                         <Route path="favorites" element={<FavoritesPage />} />
