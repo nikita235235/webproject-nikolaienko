@@ -7,3 +7,6 @@ css/main.css.map
 server/uploads/
 server/config.local.php
 server/data/
+
+server/config.php
+server/public/pdo-error-test.php
