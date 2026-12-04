@@ -6,7 +6,7 @@ function validateFeedback(array $data): array
     $errors = [];
     if ($data['name'] === '') {
         $errors['name'] = 'Вкажіть ім’я';
-    } elseif (mb_strlen($data['name'], 'UTF-8') < 2) {
+    } elseif (mb_strlen($data['name'], 'UTF-8') < 2 || mb_strlen($data['name'], 'UTF-8') > 100) {
         $errors['name'] = 'Ім’я закоротке (мінімум 2 символи)';
     }
 
@@ -31,8 +31,8 @@ function validateFeedback(array $data): array
 
 function validateRegistration(array $data): array {
     $errors = [];
-    if (mb_strlen($data['name'], 'UTF-8') < 2) $errors['name'] = 'Ім’я має містити мінімум 2 символи';
-    if (filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) $errors['email'] = 'Некоректна адреса пошти';
+    if (mb_strlen($data['name'], 'UTF-8') < 2 || mb_strlen($data['name'], 'UTF-8') > 100) $errors['name'] = 'Ім’я має містити від 2 до 100 символів';
+    if (strlen($data['email']) > 255 || filter_var($data['email'], FILTER_VALIDATE_EMAIL) === false) $errors['email'] = 'Некоректна адреса пошти';
     if (mb_strlen($data['password'], 'UTF-8') < 8 || strlen($data['password']) > 72 || str_contains($data['password'], "\0")) $errors['password'] = 'Пароль: мінімум 8 символів, максимум 72 байти';
     if ($data['password'] !== $data['confirm']) $errors['confirm'] = 'Паролі не збігаються';
     return $errors;
